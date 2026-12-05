@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معرض النخبة | ELITE Motors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="sbar" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><i class="cr"></i><i class="cd"></i></div>
+<div class="wipe" id="wipe" aria-hidden="true"><span id="wipet"></span></div>
+<div class="pre" id="pre" aria-hidden="true"><div><div class="plg"><i></i>معرض النخبة</div><div class="plb"><i id="plb"></i></div><small>ELITE MOTORS</small></div></div>
+
+<nav><div class="w">
+ <a class="logo" href="#cars" data-go="car"><i></i><span>معرض النخبة<small>ELITE MOTORS</small></span></a>
+ <div class="sw" role="tablist" aria-label="اختيار القسم">
+  <button role="tab" data-go="car" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-4.5A2 2 0 016.8 6h10.4a2 2 0 011.8 1.5L21 12v3"/><path d="M3 15h18v2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg>العربيات</button>
+  <button role="tab" data-go="bike" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16L9 9h5l4.5 7M9 9L7.5 6H5M14 9l1.5-3H18"/></svg>البايك</button>
+ </div>
+ <button class="btn rim tilt" data-tilt="3" onclick="openM(cur==='car'?1:7,true)">احجز معاينة</button>
+</div></nav>
+
+<div class="rail" role="group" aria-label="تبديل القسم">
+ <button data-go="car" aria-label="العربيات" title="العربيات" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-4.5A2 2 0 016.8 6h10.4a2 2 0 011.8 1.5L21 12v3"/><path d="M3 15h18v2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg></button>
+ <button data-go="bike" aria-label="البايك" title="البايك" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16L9 9h5l4.5 7M9 9L7.5 6H5M14 9l1.5-3H18"/></svg></button>
+ <div class="gap"></div>
+ <button data-tour aria-label="وضع الاستعراض" title="وضع الاستعراض (للتصوير)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg></button>
+</div>
+
+<main>
+ <section class="view" id="v-car" data-type="car" aria-label="العربيات">
+  <div class="intro" data-img="./images/car-1.jpg" data-vid="./videos/car-bg">
+   <div class="im"><img alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>
+   <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+   <button class="pp" aria-label="إيقاف أو تشغيل الفيديو"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>
+   <button class="cue" aria-label="انزل لعرض العربيات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mqt" id="car-mq"></div></div>
+  <div class="show" id="car-show" aria-label="عرض العربيات بالتتالي"></div>
+  <div class="w content" id="car-sc"></div>
+ </section>
+
+ <section class="view" id="v-bike" data-type="bike" aria-label="البايك" hidden>
+  <div class="intro" data-img="./images/bike-1.jpg" data-vid="./videos/bike-bg">
+   <div class="im"><img alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>
+   <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+   <button class="pp" aria-label="إيقاف أو تشغيل الفيديو"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>
+   <button class="cue" aria-label="انزل لعرض البايك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mqt" id="bike-mq"></div></div>
+  <div class="show" id="bike-show" aria-label="عرض البايك بالتتالي"></div>
+  <div class="w content" id="bike-sc"></div>
+ </section>
+
+ <div class="w shared">
+  <section class="rv" id="services"><h2 class="t">ليه معرض النخبة؟</h2>
+   <div class="sv">
+    <div class="rim tilt" data-tilt="4"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><h3>فحص معتمد</h3><p>فحص فني شامل على 150 نقطة قبل العرض، مع تقرير مكتوب لكل مركبة.</p></div>
+    <div class="rim tilt" data-tilt="4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>ضمان شامل</h3><p>ضمان على المحرك وناقل الحركة، وخدمة صيانة بعد البيع.</p></div>
+    <div class="rim tilt" data-tilt="4"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V5h8v2M4 12h16"/></svg><h3>معاملات موثوقة</h3><p>نقل ملكية وتراخيص وتأمين ننهيهم عنك، وعقود واضحة بدون مفاجآت.</p></div>
+   </div></section>
+  <section class="rv" id="reviews"><h2 class="t">اللي قالوه عننا</h2>
+   <div class="tm">
+    <figure class="rim tilt" data-tilt="4"><div class="st">★★★★★</div><blockquote>اخترت الـ X5 بعد ما قارنت في أكتر من معرض. الفحص كان مفصل والأوراق خلصت في يومين.</blockquote><figcaption>كريم السيد<small>شراء BMW X5</small></figcaption></figure>
+    <figure class="rim tilt" data-tilt="4"><div class="st">★★★★★</div><blockquote>أول مرة أشتري بايك ومحدش ضغط عليا. جربت قبل ما أقرر، والضمان طمّني جدًا.</blockquote><figcaption>مصطفى عادل<small>شراء Ducati Panigale</small></figcaption></figure>
+    <figure class="rim tilt" data-tilt="4"><div class="st">★★★★★</div><blockquote>باعوا عربيتي القديمة بسعر عادل واشتريت منهم الجديدة في نفس اليوم. تعامل محترم.</blockquote><figcaption>منى حسين<small>شراء Audi RS e-tron GT</small></figcaption></figure>
+   </div></section>
+ </div>
+</main>
+
+<footer><div class="w"><div><div class="logo" style="color:var(--tx);margin-bottom:8px"><i></i>معرض النخبة</div><p style="max-width:38ch">سيارات ودراجات نارية مختارة، بفحص وضمان ومعاملات واضحة.</p></div>
+<div><h4>الأقسام</h4><a href="#cars" data-go="car">العربيات</a><a href="#bikes" data-go="bike">البايك</a></div>
+<div><h4>تواصل معنا</h4><a href="tel:+201000000000" style="direction:ltr;text-align:right">+20 100 000 0000</a><a href="mailto:hello@elite.example">hello@elite.example</a><span>القاهرة · يوميًا 10ص – 10م</span></div></div>
+<div class="cp">© 2026 معرض النخبة. جميع الحقوق محفوظة.</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
+<div class="ts" id="ts" role="status"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
